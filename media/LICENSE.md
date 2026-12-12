@@ -52,19 +52,6 @@
 | `06_failed_video.mp4` | 영상 3 | 03과 같은 세 칸 꼴 |
 | `06_failed_video.webp` | 영상 3 | 위 영상에서 10초를 잘라 줄이고 진행 표시 줄을 잘라 냄 |
 
-## PDF에 적힌 영상 이름 → 이 폴더의 파일
-
-포트폴리오 PDF에는 작업 때의 영상 이름과 "주소 미정"이 적혀 있습니다. 같은 영상이 이 폴더에서는 아래 이름입니다.
-
-| PDF 쪽 | PDF에 적힌 이름 | 이 폴더의 파일 |
-|---|---|---|
-| 2 | `s02_raw_view.mp4` | `01_surgery_view.mp4` |
-| 6 | `s04_vessel_overlay.mp4` | `02_vessel_overlay.mp4` |
-| 14 | `Video014_key.mp4` | `03_vessel_map_good.mp4` |
-| 18 | `Video018_v1.mp4` (고치기 전) | `04_before.mp4` |
-| 18 | `Video018_key.mp4` (고친 뒤) | `04_after.mp4` |
-| 19 | `Video018_mask.mp4` (가리기만) | `05_glow_mask.mp4` |
-| 19 | `Video018_both.mp4` (둘 다) | `05_glow_mask_both.mp4` |
-| 20 | `Video023_v1.mp4` (안 되는 영상) | `06_failed_video.mp4` |
+포트폴리오 PDF의 "영상:" 줄에 적힌 파일 이름은 이 폴더의 파일 이름과 같습니다.
 
 이 결과는 의료 기기가 아니며 진단이나 수술에 쓰도록 만든 것이 아닙니다.
