@@ -1,0 +1,81 @@
+{
+ "unet_r34_s0": {
+  "iou_per_video": {
+   "Video014": 0.6635,
+   "Video018": 0.6848,
+   "Video023": 0.6147
+  },
+  "iou": 0.6543641282993131,
+  "area_ratio_per_video": {
+   "Video014": 0.943,
+   "Video018": 1.038,
+   "Video023": 1.05
+  },
+  "area_ratio": 1.0103101772176786
+ },
+ "dinov2_b_s0": {
+  "iou_per_video": {
+   "Video014": 0.6801,
+   "Video018": 0.6874,
+   "Video023": 0.6375
+  },
+  "iou": 0.6683022120941583,
+  "area_ratio_per_video": {
+   "Video014": 0.911,
+   "Video018": 0.942,
+   "Video023": 1.046
+  },
+  "area_ratio": 0.9664908608643605
+ },
+ "mean_argmax": {
+  "iou_per_video": {
+   "Video014": 0.6912,
+   "Video018": 0.7096,
+   "Video023": 0.6502
+  },
+  "iou": 0.6836805462289423,
+  "area_ratio_per_video": {
+   "Video014": 0.908,
+   "Video018": 0.976,
+   "Video023": 1.01
+  },
+  "area_ratio": 0.964700801727003
+ },
+ "mean_p05": {
+  "iou_per_video": {
+   "Video014": 0.6914,
+   "Video018": 0.7098,
+   "Video023": 0.6504
+  },
+  "iou": 0.683860624875566,
+  "area_ratio_per_video": {
+   "Video014": 0.907,
+   "Video018": 0.976,
+   "Video023": 1.009
+  },
+  "area_ratio": 0.9641236723914434
+ },
+ "time_ms_per_image_mean_model": 13.204911034253817,
+ "time_ms_per_image_prompt_mean": 18.815855112587734,
+ "n_pieces": {
+  "mean": {
+   "mean": 16.661290322580644,
+   "min": 0,
+   "max": 50
+  },
+  "gt": {
+   "mean": 19.43548387096774,
+   "min": 0,
+   "max": 57
+  }
+ },
+ "examples": [
+  "Video014/Video014_frame04790.png",
+  "Video014/Video014_frame10820.png",
+  "Video018/Video018_frame00100.png",
+  "Video018/Video018_frame00216.png",
+  "Video023/Video023_frame00093.png",
+  "Video023/Video023_frame00214.png"
+ ],
+ "gpu_peak_mb": 594.04150390625
+}
