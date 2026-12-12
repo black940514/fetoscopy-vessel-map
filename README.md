@@ -1,19 +1,28 @@
-# fetoscopy-vessel-map
+# 태아경 수술 영상에서 혈관 찾기와 혈관 지도 그리기
 
-> Placental vessel segmentation and vessel-map mosaicking on fetoscopic surgery video (public FetReg and TTTSNet data).<br>
-> Segmentation: on 18 surgeries from 4 hospitals never used in training, vessel IoU was 0.75–0.78; the weakest hospital scored 0.61–0.66.<br>
-> Mosaicking has no ground truth. Frame-to-frame alignment was measured on hand-marked matching points (3 videos, 24 pairs), and the maps were judged by eye: one held, one improved, one failed.
+뱃속 태아를 수술할 때 쓰는 내시경은 동전만 한 둥근 화면만 보여 줍니다. 그 영상에서 컴퓨터가 태반의 혈관을 찾게 하고("혈관 찾기"), 찾은 혈관을 이어 붙여 넓은 지도로 그려 본("혈관 지도 그리기") 개인 사이드 프로젝트입니다.
 
-뱃속 태아를 수술할 때 쓰는 내시경 영상에서 태반의 혈관을 컴퓨터가 찾게 하고, 찾은 혈관을 이어 붙여 넓은 지도로 그려 본 개인 사이드 프로젝트입니다. 앞의 일을 "혈관 찾기", 뒤의 일을 "혈관 지도 그리기"라고 부릅니다.
+![좁은 수술 화면에서 혈관을 찾고, 화면을 이어 붙여 혈관 지도를 그린다](results/figs/p02_problem.png)
 
-결과를 먼저 적으면 이렇습니다.
+| 한 일 | 결과 |
+|---|---|
+| 혈관 찾기 | 한 번도 본 적 없는 병원 4곳의 수술 18건에서 정답과 75~78% 겹쳤습니다. 가장 안 된 병원은 61~66%였습니다. |
+| 혈관 지도 그리기 | 영상 세 개로 해 봤습니다. 하나는 지도가 이어졌고, 하나는 고쳐서 나아졌고, 하나는 끝내 안 됐습니다. |
 
-- 혈관 찾기는 한 번도 본 적 없는 병원 4곳의 영상에서도 정답과 75~78% 겹쳤습니다. 가장 안 된 병원은 61~66%였습니다.
-- 혈관 지도 그리기는 영상 세 개로 해 봤습니다. 하나는 지도가 이어졌고, 하나는 고쳐서 나아졌고, 하나는 끝내 안 됐습니다.
-
-표와 자세한 설명은 [포트폴리오 PDF](portfolio/fetreg_portfolio.pdf)(23쪽)에 있습니다.
+표와 자세한 설명은 [포트폴리오 PDF](portfolio/fetreg_portfolio.pdf)(23쪽)에, 데이터와 점수를 잰 방법은 [해설 문서](docs/OVERVIEW.md)에, 영상 원본은 [`media/`](media/)에 있습니다.
 
 [문제](#문제) · [1. 혈관 찾기](#1-혈관-찾기) · [2. 혈관 지도 그리기](#2-혈관-지도-그리기) · [한계](#한계) · [낱말 풀이](#낱말-풀이) · [데이터 출처와 라이선스](#데이터-출처와-라이선스)
+
+<details>
+<summary>English summary</summary>
+
+A personal side project on fetoscopic surgery video, using the public FetReg and TTTSNet data. It does two things: it segments placental vessels, and it stitches the frames into a wider vessel map.
+
+Segmentation was tested on 18 surgeries from 4 hospitals that were never used in training. Vessel IoU was 0.75 to 0.78, and 0.61 to 0.66 at the weakest hospital.
+
+Stitching has no ground truth. Frame-to-frame alignment was measured on matching points marked by hand (3 videos, 24 pairs), and the maps were judged by eye. Of the three videos, one map held together, one improved after a fix, and one failed.
+
+</details>
 
 ## 문제
 
