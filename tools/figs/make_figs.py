@@ -102,16 +102,16 @@ def p01_cover():
 
 # ---------------------------------------------------------------- 쪽 2 문제 도식
 def p02_problem():
-    """좁은 화면에서 혈관을 찾고, 이어 붙인다(도식. 숫자 없음)."""
+    """좁은 화면 → 혈관 segmentation → 혈관 지도(도식. 숫자 없음). 지도 칸은 앞 두 칸의 약 1.5배."""
     img, _, pred, (cx, cy, r) = _cover_material()
-    W, H, P, GAP = S.FULL_W, 80.0, 46.0, 17.0
+    W, H, P, GAP = S.FULL_W, 80.0, 36.0, 15.0
     fig, ax = S.canvas(W, H)
-    x0, y0 = 4.0, 25.5
-    xs = [x0 + i * (P + GAP) for i in range(3)]
+    y0 = 20.0
+    xs = [1.0, 1.0 + P + GAP]
     overlay = np.zeros(pred.shape + (4,))
     overlay[pred] = (*to_rgb(PURPLE), 0.78)
     for i in (0, 1):  # 둥근 시야만 보이게 자른다(사진의 픽셀은 그대로)
-        a = S.inset_mm(fig, xs[i], y0, P, P)
+        a = S.inset_mm(fig, xs[i], y0 + 10.0, P, P)
         clip = Circle((cx, cy), r - 2, transform=a.transData)
         a.imshow(img, interpolation="antialiased").set_clip_path(clip)
         if i == 1:
@@ -124,24 +124,20 @@ def p02_problem():
         a.axis("off")
     m = _map_crop()
     mh, mw = m.shape[:2]
-    w3 = P * mw / mh
-    a = S.inset_mm(fig, xs[2] + (P - w3) / 2, y0, w3, P)
+    x3 = xs[1] + P + GAP
+    P3 = min(H - y0 - 2.0, (W - x3) * mh / mw)  # 남은 폭과 높이에 맞춘 지도 칸 높이
+    w3 = P3 * mw / mh
+    y3 = y0 + (P + 20.0 - P3) / 2  # 앞 두 칸과 가운데를 맞춘다
+    a = S.inset_mm(fig, x3 + (W - x3 - w3) / 2, y3, w3, P3)
     a.imshow(m, interpolation="antialiased")
     a.axis("off")
-    ax.add_patch(Rectangle((xs[2] - 2.2, y0 - 2.2), P + 4.4, P + 4.4, fc="none", ec="#444444", lw=1.2,
-                           ls=(0, (4, 3))))
-    ax.text(xs[2] + P / 2, y0 + P + 3.6, "해 본 데까지", fontsize=S.FS, ha="center", va="bottom",
-            color=S.SUB)
-    for i in (0, 1):
-        ax.add_patch(FancyArrowPatch((xs[i] + P + 3.6, y0 + P / 2), (xs[i + 1] - 3.6, y0 + P / 2),
+    ymid = y0 + 10.0 + P / 2
+    for x_from, x_to in ((xs[0] + P + 2.5, xs[1] - 2.5), (xs[1] + P + 2.5, x3 - 2.5)):
+        ax.add_patch(FancyArrowPatch((x_from, ymid), (x_to, ymid),
                                      arrowstyle="simple,head_length=0.55,head_width=1.0,tail_width=0.36",
                                      mutation_scale=11, fc="#8A8A8A", ec="none"))
-    words = [("좁은 화면", "수술 카메라에 보이는 것은 이만큼"),
-             ("혈관 찾기", "칠한 곳 = 모델이 찾은 혈관"),
-             ("혈관 지도 그리기", "화면을 이어 넓은 지도로")]
-    for x, (word, sub) in zip(xs, words):
-        ax.text(x + P / 2, 17.6, word, fontsize=15, ha="center", va="center", **S.BOLD)
-        ax.text(x + P / 2, 11.6, sub, fontsize=S.FS, ha="center", va="center", color=S.SUB)
+    for x, w, word in ((xs[0], P, "좁은 화면"), (xs[1], P, "혈관 segmentation"), (x3, W - x3, "혈관 지도 그리기")):
+        ax.text(x + w / 2, 12.5, word, fontsize=15, ha="center", va="center", **S.BOLD)
     ax.text(0.4, 5.4, f"첫째·둘째 칸: 병원 C의 사진, {S.SRC_TTTSNET}", fontsize=S.FS_SRC, va="center",
             color=S.SUB)
     ax.text(0.4, 2.2, f"셋째 칸: 다른 수술의 영상으로 만든 지도, {S.SRC_FETREG}", fontsize=S.FS_SRC,
